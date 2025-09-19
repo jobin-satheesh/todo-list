@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <!-- tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="./script.js"></script>
+</head>
+
+<body>
+    <section>
+        <div class="flex bg-blue-200">
+            <div class="w-3/5 p-5">
+                <img src="https://img.freepik.com/premium-vector/list-planner-print-concept-template-with-hand-drawn-exotic-floral-leaves-pattern-vector_627993-114.jpg?w=740&q=80"
+                    alt="">
+            </div>
+            <div class="w-3/5 py-30 bg-blue-200">
+                <h1 class="text-5xl fw-bold text-center">To Do List</h1>
+               <div class="flex items-center mx-30 my-10">
+                    <input  type="text" placeholder="Enter Your Goal" id="taskInput" class="bg-white py-3 text-xl w-100 rounded-lg">
+                    <button type="button" onclick="addList()" class="bg-blue-500 px-10 py-3.5 rounded-lg">+</button>
+               </div>
+               <ul id="tasklist">
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+               </ul>
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    function addList() {
+    task = taskInput.value
+    console.log(task);
+    if (task == "") {
+        alert("Please Fill Your Form")
+    }
+    else {
+        //add to do
+        let li = document.createElement('li')
+        li.innerHTML =
+        `<div class="flex justify-evenly mt-6 mx-30 text-2xl bg-white h-15 py-3 w-122">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQWN-SLzk5eeEuA9zBJKzsM0qbvtLsKDfJ-w&s" width="30px" alt="">
+           ${task}
+          
+              <button type="button" class="mx-5" onclick="editTask(this)"><img src="https://cdn-icons-png.flaticon.com/512/45/45706.png" width="30px" alt=""></button>
+              <button type="button" class="mx-1" onclick="deleteTask(this)"><img src="https://img.freepik.com/premium-vector/delete-icon-red-button-trash-can-symbol-illustration_692379-615.jpg" width="30px" alt=""></button>
+        
+        </div>` 
+
+   tasklist.appendChild(li)
+   taskInput.value=""
+    }
+}
+
+function editTask(button) {
+    console.log(button);
+    li=button.parentNode
+    console.log(li);
+    console.log(li.childNodes[2]);
+    currentText=li.childNodes[2].textContent
+    console.log(currentText);
+    newText=prompt("Enter Task",currentText)
+    if (newText) {
+        li.childNodes[2].textContent=newText
+    }
+}
+
+function deleteTask(button){
+    console.log(button);
+    console.log(button.closest("li"));
+    let li=button.closest("li")
+    li.remove()
+}
+</script>
+
+</html>
